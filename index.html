@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Said Ullah — AI & Computer Vision</title>
+<meta name="description" content="Said Ullah — Artificial Intelligence student at PAF-IAST building computer-vision and deep-learning systems.">
+<meta property="og:title" content="Said Ullah — AI & Computer Vision">
+<meta property="og:description" content="I build AI that sees: detection, tracking and deep learning projects.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/206930514?v=4&amp;s=640">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0c0f'/><path d='M14 22V14h8M42 14h8v8M50 42v8h-8M22 50h-8v-8' stroke='%23ffb547' stroke-width='4' fill='none'/><circle cx='32' cy='32' r='6' fill='%23ffb547'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c0f; --bg2:#0e1116; --panel:#12161c; --panel2:#171c24;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#eceff3; --muted:#8e97a3; --dim:#5d6672;
+  --amber:#ffb547; --amber-soft:rgba(255,181,71,.12);
+  --free:#3ddc97; --occ:#5aa9ff; --eat:#ffb547; --clean:#ff5d6c; --waiter:#c792ff;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Geist", system-ui, -apple-system, Segoe UI, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:18px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--amber);color:#111}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor}
+h1,h2,h3{font-weight:400;letter-spacing:-.02em}
+.serif{font-family:var(--serif)}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* grain + grid background */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.55}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- NAV ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,12,15,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
+.logo-mark{width:30px;height:30px;position:relative}
+.logo-mark i{position:absolute;width:9px;height:9px;border-color:var(--amber);border-style:solid;border-width:0}
+.logo-mark i:nth-child(1){top:0;left:0;border-top-width:2px;border-left-width:2px}
+.logo-mark i:nth-child(2){top:0;right:0;border-top-width:2px;border-right-width:2px}
+.logo-mark i:nth-child(3){bottom:0;left:0;border-bottom-width:2px;border-left-width:2px}
+.logo-mark i:nth-child(4){bottom:0;right:0;border-bottom-width:2px;border-right-width:2px}
+.logo-mark b{position:absolute;inset:10px;border-radius:50%;background:var(--amber)}
+.nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.status{display:flex;align-items:center;gap:9px;font-size:13px;padding:7px 14px;border:1px solid var(--line2);border-radius:99px;color:var(--text)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--free);box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+
+/* ---------- HERO ---------- */
+.hero{padding:88px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,86px);line-height:.98;margin:26px 0 26px}
+.hero h1 em{color:var(--amber)}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:540px}
+.hero p.lead strong{color:var(--text);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-size:15px;font-weight:500;border:1px solid var(--line2);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+.btn.primary{background:var(--amber);color:#14100a;border-color:var(--amber)}
+.btn.primary:hover{background:#ffc56b}
+.btn svg{width:17px;height:17px}
+.hero-meta{display:flex;gap:28px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;flex-wrap:wrap}
+.hero-meta b{display:block;color:var(--text);font-weight:500;font-size:15px}
+
+/* photo with detection HUD */
+.cam{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 40px 120px -40px rgba(255,181,71,.25)}
+.cam img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.03)}
+.cam::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,6,8,.75));pointer-events:none}
+.scan{position:absolute;left:0;right:0;height:120px;top:-120px;background:linear-gradient(180deg,transparent,rgba(255,181,71,.10),transparent);animation:scan 5s linear infinite;pointer-events:none}
+@keyframes scan{to{top:110%}}
+.hud{position:absolute;z-index:3;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.6)}
+.hud.tl{top:16px;left:18px}.hud.tr{top:16px;right:18px;display:flex;align-items:center;gap:7px}
+.hud.bl{bottom:16px;left:18px}.hud.br{bottom:16px;right:18px}
+.rec{width:7px;height:7px;border-radius:50%;background:var(--clean);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.bbox{position:absolute;z-index:2;left:36%;top:20%;width:35%;height:45%;border:1.5px solid var(--amber);border-radius:3px;
+  animation:lock 6s cubic-bezier(.2,.8,.2,1) infinite}
+.bbox::before{content:"";position:absolute;inset:-1px;background:var(--amber-soft)}
+.bbox span{position:absolute;left:-1.5px;bottom:100%;background:var(--amber);color:#16110a;font-family:var(--mono);font-size:11px;font-weight:500;padding:3px 8px;white-space:nowrap;border-radius:3px 3px 0 0}
+.bbox i{position:absolute;width:12px;height:12px;border-color:#fff;border-style:solid;border-width:0}
+.bbox i:nth-of-type(1){top:-4px;left:-4px;border-top-width:2px;border-left-width:2px}
+.bbox i:nth-of-type(2){top:-4px;right:-4px;border-top-width:2px;border-right-width:2px}
+.bbox i:nth-of-type(3){bottom:-4px;left:-4px;border-bottom-width:2px;border-left-width:2px}
+.bbox i:nth-of-type(4){bottom:-4px;right:-4px;border-bottom-width:2px;border-right-width:2px}
+@keyframes lock{0%{transform:scale(1.5);opacity:0}12%{opacity:1}30%,92%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+.bbox2{left:12%;top:60%;width:80%;height:40%;border-color:var(--occ);animation-delay:.25s}
+.bbox2::before{background:rgba(90,169,255,.07)}
+.bbox2 span{background:var(--occ);color:#06121f}
+.bbox2 i{display:none}
+
+/* ---------- STATS ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,var(--panel),var(--bg2));overflow:hidden}
+.stat{padding:30px 28px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .n{font-family:var(--serif);font-size:54px;line-height:1;letter-spacing:-.02em}
+.stat .n small{font-size:24px;color:var(--muted)}
+.stat p{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.45}
+
+/* ---------- SECTIONS ---------- */
+section{padding:120px 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(36px,4.6vw,60px);line-height:1.02;margin-top:18px;max-width:720px}
+.sec-head p{color:var(--muted);max-width:400px}
+
+/* ---------- CASE STUDY ---------- */
+.case{border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,var(--panel),var(--bg));overflow:hidden}
+.case-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:44px 44px 0}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:7px;border:1px solid var(--line2);color:#c9d1db}
+.case h3{font-size:44px;line-height:1.05}
+.case h3 em{color:var(--amber)}
+.case .sub{color:var(--muted);margin-top:16px;font-size:16.5px}
+.case-links{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.case-links .btn{padding:10px 16px;font-size:14px}
+
+.sim{display:grid;grid-template-columns:1fr 300px;gap:0;margin:40px 44px 0;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#07090c}
+.sim-view{position:relative;border-right:1px solid var(--line)}
+.sim-view svg{width:100%;height:auto;display:block}
+.sim-side{padding:20px;display:flex;flex-direction:column;gap:14px;background:var(--bg2)}
+.sim-side h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:500;text-transform:uppercase}
+.ticket{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:var(--panel);transition:border-color .4s}
+.ticket b{font-weight:500;font-size:14px}
+.ticket small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+.chip{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:99px;display:flex;align-items:center;gap:6px;transition:all .4s;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-free{color:var(--free);background:rgba(61,220,151,.1)}
+.s-occ{color:var(--occ);background:rgba(90,169,255,.1)}
+.s-eat{color:var(--eat);background:rgba(255,181,71,.1)}
+.s-clean{color:var(--clean);background:rgba(255,93,108,.12)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.kpi{padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--panel)}
+.kpi .v{font-family:var(--serif);font-size:30px;line-height:1}
+.kpi .l{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.3}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:14px 44px 0;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;border-radius:2px;border:1.5px solid}
+
+.case-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:44px}
+.card{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:28px}
+.card h4{font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.card h4 .mono{color:var(--dim);font-weight:400}
+
+/* pipeline */
+.pipe{display:grid;gap:0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:14px;position:relative;padding-bottom:18px}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:16px;top:30px;bottom:0;width:1px;background:linear-gradient(var(--line2),transparent)}
+.step:last-child::before{display:none}
+.step .num{width:33px;height:33px;border-radius:9px;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--amber);background:var(--bg2)}
+.step b{font-weight:500;font-size:15px}
+.step p{color:var(--muted);font-size:14px;line-height:1.5}
+
+/* metrics bars */
+.bars{display:grid;gap:13px}
+.bar{display:grid;grid-template-columns:104px 1fr 46px;align-items:center;gap:12px;font-size:13.5px}
+.bar .track{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#b9781a,var(--amber));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar .val{font-family:var(--mono);font-size:12.5px;text-align:right}
+.bar .lab{color:#c9d1db}
+.note{font-size:12.5px;color:var(--dim);margin-top:16px;line-height:1.5}
+
+/* rule explorer */
+.rules{display:grid;gap:12px}
+.toggles{display:flex;gap:8px;flex-wrap:wrap}
+.tg{font:inherit;font-size:13.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:9px 14px;cursor:pointer;display:flex;align-items:center;gap:9px;transition:all .2s}
+.tg .box{width:15px;height:15px;border-radius:4px;border:1.5px solid var(--dim);display:grid;place-items:center;transition:all .2s}
+.tg[aria-pressed="true"]{color:var(--text);border-color:var(--amber)}
+.tg[aria-pressed="true"] .box{background:var(--amber);border-color:var(--amber)}
+.tg[aria-pressed="true"] .box::after{content:"";width:7px;height:4px;border:2px solid #111;border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+.tg:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.verdict{display:flex;align-items:center;gap:14px;padding:16px;border-radius:12px;border:1px dashed var(--line2);background:var(--bg2)}
+.verdict .chip{font-size:13px;padding:6px 12px}
+.verdict p{font-size:13.5px;color:var(--muted);line-height:1.45}
+
+/* ---------- PROJECTS ---------- */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:28px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s;overflow:hidden}
+.proj:hover{transform:translateY(-4px);border-color:var(--line2)}
+.proj .visual{height:150px;margin:-28px -28px 24px;border-bottom:1px solid var(--line);background:var(--bg2);position:relative;overflow:hidden}
+.proj h3{font-size:27px;line-height:1.1}
+.proj p{color:var(--muted);font-size:15px;margin-top:12px;flex:1}
+.proj .meta{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.proj .arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:all .3s}
+.proj:hover .arrow{background:var(--amber);border-color:var(--amber);color:#111;transform:rotate(-45deg)}
+.badge{position:absolute;top:14px;right:14px;z-index:2;font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:99px;background:rgba(10,12,15,.8);border:1px solid var(--line2);color:var(--muted)}
+
+/* ---------- SKILLS ---------- */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sk{border-top:1px solid var(--line2);padding-top:22px}
+.sk h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:500;margin-bottom:16px}
+.sk ul{list-style:none;display:grid;gap:9px}
+.sk li{font-size:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sk li span{font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+/* ---------- TIMELINE ---------- */
+.timeline{display:grid;gap:0;border-top:1px solid var(--line)}
+.tl-row{display:grid;grid-template-columns:200px 1fr auto;gap:30px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .3s}
+.tl-row:hover{padding-left:12px}
+.tl-row .when{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.tl-row h3{font-size:28px;line-height:1.15}
+.tl-row p{color:var(--muted);font-size:15px;margin-top:6px;max-width:620px}
+.tl-row .where{font-size:14px;color:var(--muted);text-align:right}
+
+/* ---------- CONTACT ---------- */
+.contact{margin:120px 0 0;border:1px solid var(--line);border-radius:32px;padding:80px 60px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 60% 80% at 50% 120%,rgba(255,181,71,.18),transparent 70%),var(--panel)}
+.contact h2{font-size:clamp(44px,6.5vw,92px);line-height:.98;margin:22px auto 22px;max-width:900px}
+.contact h2 em{color:var(--amber)}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto}
+.contact .cta{justify-content:center}
+.contact .kicker{justify-content:center}
+.contact .kicker::after{content:"";width:22px;height:1px;background:currentColor}
+footer{padding:44px 0 50px;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* sim svg pieces */
+.zone{fill:none;stroke-width:1.5;stroke-dasharray:6 5;transition:stroke .5s}
+.zone-fill{transition:fill .5s}
+.person,.dish,.det{transition:opacity .6s}
+.det text{font-family:var(--mono);font-size:9px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:48px;padding-top:56px}
+  .cam{max-width:460px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .case-top,.case-grid{grid-template-columns:1fr}
+  .sim{grid-template-columns:1fr}
+  .sim-view{border-right:0;border-bottom:1px solid var(--line)}
+  #tickets{grid-template-columns:1fr 1fr}
+  .ticket{flex-direction:column;align-items:flex-start;gap:8px}
+  .projects{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr 1fr;row-gap:36px}
+  .nav-links{display:none}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .case-top,.case-grid{padding:26px 22px 0}
+  .case-grid{padding-bottom:26px}
+  .sim{margin:28px 14px 0}
+  .legend{padding:12px 22px 0}
+  .projects{grid-template-columns:1fr}
+  .stat{padding:22px 18px}
+  .stat .n{font-size:42px}
+  .tl-row{grid-template-columns:1fr;gap:6px}
+  .tl-row .where{text-align:left}
+  .contact{padding:56px 22px;border-radius:24px}
+  .status span.long{display:none}
+  section{padding-top:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Said Ullah, home">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+      Said Ullah
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="status"><span class="dot"></span><span><span class="long">Open to </span>internships</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="rv">
+      <div class="kicker">AI Student · PAF-IAST · Pakistan</div>
+      <h1>I build AI<br>that can <em>see</em> —<br>and make sense of it.</h1>
+      <p class="lead">I'm <strong>Said Ullah</strong>, an Artificial Intelligence student working in <strong>computer vision</strong> and <strong>deep learning</strong>. I take models from a training notebook to a tool people can actually click on.</p>
+      <div class="cta">
+        <a href="#work" class="btn primary">See my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://github.com/saidullah0" target="_blank" rel="noopener" class="btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/said-ullah-692564352" target="_blank" rel="noopener" class="btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>LinkedIn</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>Computer Vision</b>Detection · Tracking</div>
+        <div><b>Deep Learning</b>PyTorch · TensorFlow</div>
+        <div><b>Shipping</b>Streamlit apps</div>
+      </div>
+    </div>
+
+    <div class="rv" style="transition-delay:.15s">
+      <div class="cam" aria-label="Photo of Said Ullah with a computer-vision detection overlay">
+        <img src="https://avatars.githubusercontent.com/u/206930514?v=4&amp;s=640" alt="Said Ullah" width="640" height="640">
+        <div class="scan"></div>
+        <div class="bbox"><span id="hudLabel">person · 0.98</span><i></i><i></i><i></i><i></i></div>
+        <div class="bbox bbox2"><span>blazer · 0.91</span></div>
+        <div class="hud tl">CAM_01 · 1080p</div>
+        <div class="hud tr"><span class="rec"></span>LIVE</div>
+        <div class="hud bl">track_id #001 · <span id="fps">30</span> fps</div>
+        <div class="hud br" id="clock">00:00:00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="wrap rv">
+    <div class="stats">
+      <div class="stat"><div class="n" data-count="0.915" data-dec="3">0</div><p>mAP50 on the classes Table Watch relies on (target: 0.80)</p></div>
+      <div class="stat"><div class="n" data-count="1544">0</div><p>labelled images used to fine-tune the detector</p></div>
+      <div class="stat"><div class="n" data-count="14">0</div><p>object classes, merged from 29 to fix rare-class noise</p></div>
+      <div class="stat"><div class="n" data-count="0.985" data-dec="3">0</div><p>best class mAP50 (waiter) on the held-out test split</p></div>
+    </div>
+  </div>
+
+  <!-- FEATURED CASE STUDY -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="kicker">Featured case study</div>
+          <h2>Turning a CCTV feed into a <em>live floor plan</em>.</h2>
+        </div>
+        <p>A full pipeline, from dataset cleanup and GPU training to tracking, state rules, KPIs and a web app. Built with my teammate Wajid Ayub.</p>
+      </div>
+
+      <article class="case rv">
+        <div class="case-top">
+          <div>
+            <div class="mono" style="color:var(--dim)">01 — Computer Vision Lab · 2026</div>
+            <h3 style="margin-top:14px">Table Watch: <em>intelligent restaurant monitoring</em></h3>
+          </div>
+          <div>
+            <p class="sub">Detects people and tableware, tracks guests with ByteTrack and classifies every table as <strong style="color:var(--free);font-weight:500">Free</strong>, <strong style="color:var(--occ);font-weight:500">Occupied</strong>, <strong style="color:var(--eat);font-weight:500">Eating</strong> or <strong style="color:var(--clean);font-weight:500">Needs cleaning</strong>. It logs events, computes KPIs and runs as a Streamlit app for photos and videos.</p>
+            <div class="tag-row">
+              <span class="tag">YOLO26s</span><span class="tag">PyTorch</span><span class="tag">ByteTrack</span><span class="tag">OpenCV</span><span class="tag">Streamlit</span><span class="tag">Google Colab T4</span>
+            </div>
+            <div class="case-links">
+              <a class="btn primary" href="https://github.com/saidullah0/restaurant-monitor" target="_blank" rel="noopener">View code
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+              <a class="btn" href="https://colab.research.google.com/github/saidullah0/restaurant-monitor/blob/main/notebooks/train_colab.ipynb" target="_blank" rel="noopener">Training notebook</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- live simulation -->
+        <div class="sim" aria-label="Animated simulation of the Table Watch system">
+          <div class="sim-view">
+            <svg id="floor" viewBox="0 0 520 360" role="img" aria-label="Top-down restaurant floor with four tables changing state">
+              <defs>
+                <pattern id="tiles" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M26 0H0V26" fill="none" stroke="rgba(255,255,255,.035)"/>
+                </pattern>
+              </defs>
+              <rect width="520" height="360" fill="url(#tiles)"/>
+              <g id="tables"></g>
+              <g id="waiterG" class="det" style="opacity:0">
+                <circle id="waiterHead" r="9" fill="#c792ff" opacity=".85"/>
+                <rect id="waiterBox" width="32" height="34" fill="none" stroke="#c792ff" stroke-width="1.2"/>
+                <text id="waiterTxt" fill="#c792ff">waiter 0.98</text>
+              </g>
+              <text x="14" y="22" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(255,255,255,.7)">CAM_02 · DINING HALL</text>
+              <circle cx="482" cy="18" r="3.5" fill="#ff5d6c"><animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/></circle>
+              <text x="490" y="22" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(255,255,255,.7)">REC</text>
+              <text id="simClock" x="14" y="346" font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(255,255,255,.5)">12:30:00</text>
+            </svg>
+          </div>
+          <div class="sim-side">
+            <h4>Table tickets</h4>
+            <div id="tickets" style="display:grid;gap:8px"></div>
+            <div class="kpis">
+              <div class="kpi"><div class="v" id="kTurn">0</div><div class="l">tables turned over</div></div>
+              <div class="kpi"><div class="v" id="kBusy">0%</div><div class="l">floor occupancy now</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i style="border-color:var(--free)"></i>Free</span>
+          <span><i style="border-color:var(--occ)"></i>Occupied</span>
+          <span><i style="border-color:var(--eat)"></i>Eating</span>
+          <span><i style="border-color:var(--clean)"></i>Needs cleaning</span>
+          <span style="margin-left:auto">Simulation of the app's logic · not real footage</span>
+        </div>
+
+        <div class="case-grid">
+          <div class="card">
+            <h4>How it works <span class="mono">pipeline</span></h4>
+            <div class="pipe">
+              <div class="step"><div class="num">01</div><div><b>Clean the data</b><p>Roboflow "Restaurant Tables" set, 1,544 images. Merged 29 classes into 14 because ten had under 10 training boxes.</p></div></div>
+              <div class="step"><div class="num">02</div><div><b>Fine-tune the detector</b><p>YOLO26s, 100 epochs on a Colab T4 GPU, with a general COCO model as a fallback for unfamiliar camera angles.</p></div></div>
+              <div class="step"><div class="num">03</div><div><b>Track and count</b><p>ByteTrack gives anonymous IDs. Each person is assigned to the table zone covering most of their box, so seated guests still count.</p></div></div>
+              <div class="step"><div class="num">04</div><div><b>Decide the state</b><p>Rules on people and dishes, with 1 s majority-vote smoothing and a 3 s dwell time, so passers-by and missed frames don't flip a table.</p></div></div>
+              <div class="step"><div class="num">05</div><div><b>Ship it</b><p>Event log, KPIs, colour timelines and a Streamlit web app with photo, video and saved-results modes.</p></div></div>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:24px;align-content:start">
+            <div class="card">
+              <h4>Detection results <span class="mono">mAP50 · test split</span></h4>
+              <div class="bars" id="bars"></div>
+              <p class="note">Mean mAP50 is 0.684 across all 14 classes. Small, rare objects (cutlery, napkin) are the weak spot, and more data is the fix.</p>
+            </div>
+            <div class="card">
+              <h4>Try the state rules <span class="mono">core.TableState</span></h4>
+              <div class="rules">
+                <div class="toggles">
+                  <button class="tg" data-k="p" aria-pressed="false"><span class="box"></span>People at table</button>
+                  <button class="tg" data-k="d" aria-pressed="false"><span class="box"></span>Dishes on table</button>
+                  <button class="tg" data-k="e" aria-pressed="false"><span class="box"></span>Was eating before</button>
+                </div>
+                <div class="verdict"><span class="chip s-free" id="vChip">Free</span><p id="vText">Nobody there and nothing on the table.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- MORE PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="kicker">More projects</div>
+          <h2>Models, experiments and <em>interfaces</em>.</h2>
+        </div>
+        <p>From comparing neural-network designs to building a monitoring dashboard with a teammate.</p>
+      </div>
+
+      <div class="projects">
+        <a class="proj rv" href="https://github.com/saidullah0/Teen-Mental-Health-Neural-Network" target="_blank" rel="noopener">
+          <div class="visual">
+            <svg viewBox="0 0 360 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="nn"></svg>
+          </div>
+          <div class="mono" style="color:var(--dim)">02 — Deep Learning</div>
+          <h3 style="margin-top:10px">Teen Mental Health <em>Neural Network</em></h3>
+          <p>Compared two ANNs on a teen mental-health dataset: linear activations with MSE loss vs. tanh with binary cross-entropy. Includes a full written report.</p>
+          <div class="tag-row"><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">scikit-learn</span></div>
+          <div class="meta"><span>Jupyter · Report</span><span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </a>
+
+        <a class="proj rv" style="transition-delay:.08s" href="https://github.com/WajidAyub/Health-Monitoring-System" target="_blank" rel="noopener">
+          <span class="badge">Team project</span>
+          <div class="visual">
+            <svg viewBox="0 0 360 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect x="22" y="22" width="96" height="44" rx="8" fill="#171c24" stroke="rgba(255,255,255,.08)"/>
+              <rect x="132" y="22" width="96" height="44" rx="8" fill="#171c24" stroke="rgba(255,255,255,.08)"/>
+              <rect x="242" y="22" width="96" height="44" rx="8" fill="#171c24" stroke="rgba(255,255,255,.08)"/>
+              <circle cx="38" cy="38" r="4" fill="#3ddc97"/><circle cx="148" cy="38" r="4" fill="#3ddc97"/><circle cx="258" cy="38" r="4" fill="#ffb547"/>
+              <rect x="48" y="34" width="50" height="7" rx="3" fill="rgba(255,255,255,.18)"/><rect x="158" y="34" width="44" height="7" rx="3" fill="rgba(255,255,255,.18)"/><rect x="268" y="34" width="54" height="7" rx="3" fill="rgba(255,255,255,.18)"/>
+              <rect x="34" y="48" width="30" height="9" rx="3" fill="rgba(255,255,255,.4)"/><rect x="144" y="48" width="38" height="9" rx="3" fill="rgba(255,255,255,.4)"/><rect x="254" y="48" width="26" height="9" rx="3" fill="rgba(255,255,255,.4)"/>
+              <rect x="22" y="78" width="316" height="54" rx="8" fill="#171c24" stroke="rgba(255,255,255,.08)"/>
+              <polyline id="spark" fill="none" stroke="#5aa9ff" stroke-width="2" points=""/>
+            </svg>
+          </div>
+          <div class="mono" style="color:var(--dim)">03 — Web · Dashboard</div>
+          <h3 style="margin-top:10px">Health <em>Monitoring</em> System</h3>
+          <p>A monitoring dashboard for websites, APIs, servers and databases, with live status polling, incident tracking, uptime reports and light/dark themes. Built with Wajid Ayub.</p>
+          <div class="tag-row"><span class="tag">React</span><span class="tag">Tailwind CSS</span><span class="tag">Vite</span></div>
+          <div class="meta"><span>with @WajidAyub</span><span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </a>
+
+        <a class="proj rv" style="transition-delay:.16s" href="https://github.com/saidullah0/machine-learning-internship" target="_blank" rel="noopener">
+          <div class="visual">
+            <svg viewBox="0 0 360 150" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="scatter"></svg>
+          </div>
+          <div class="mono" style="color:var(--dim)">04 — Machine Learning</div>
+          <h3 style="margin-top:10px">ML Internship <em>Projects</em></h3>
+          <p>Four machine-learning projects built during my summer internship, covering the full loop: data preparation, model training and evaluation.</p>
+          <div class="tag-row"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span></div>
+          <div class="meta"><span>Summer internship</span><span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="kicker">Toolkit</div>
+          <h2>What I work <em>with</em>.</h2>
+        </div>
+        <p>The tools behind the projects above. Every one of them has shipped in real code on my GitHub.</p>
+      </div>
+      <div class="skills">
+        <div class="sk rv"><h4>Languages</h4><ul><li>Python <span>daily</span></li><li>C++ <span>core</span></li><li>Java <span>core</span></li><li>SQL <span>basics</span></li></ul></div>
+        <div class="sk rv" style="transition-delay:.06s"><h4>Vision & DL</h4><ul><li>PyTorch</li><li>YOLO / Ultralytics</li><li>ByteTrack</li><li>OpenCV</li><li>TensorFlow · Keras</li></ul></div>
+        <div class="sk rv" style="transition-delay:.12s"><h4>Machine learning</h4><ul><li>scikit-learn</li><li>Pandas · NumPy</li><li>Matplotlib</li><li>Model evaluation · mAP</li></ul></div>
+        <div class="sk rv" style="transition-delay:.18s"><h4>Ship & collaborate</h4><ul><li>Streamlit</li><li>Google Colab · GPUs</li><li>Git & GitHub</li><li>Jupyter</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div>
+          <div class="kicker">Journey</div>
+          <h2>Learning today. <em>Building tomorrow.</em></h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-row rv"><div class="when">2026</div><div><h3>Table Watch: <em>computer-vision system</em></h3><p>Took a detector from dataset cleanup to a deployed web app, with tracking, state rules and KPIs.</p></div><div class="where">Computer Vision Lab</div></div>
+        <div class="tl-row rv"><div class="when">2025</div><div><h3>Machine Learning <em>Internship</em></h3><p>Built four end-to-end ML projects over the summer.</p></div><div class="where">Summer internship</div></div>
+        <div class="tl-row rv"><div class="when">2025</div><div><h3>CodeAlpha <em>Internship</em></h3><p>Completed internship project tasks and published them on GitHub.</p></div><div class="where">CodeAlpha</div></div>
+        <div class="tl-row rv"><div class="when">2023 — now</div><div><h3>BS <em>Artificial Intelligence</em></h3><p>Deep learning, computer vision, machine learning and programming in C++, Java and Python.</p></div><div class="where">PAF-IAST, Haripur</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="wrap">
+    <div class="contact rv" id="contact">
+      <div class="kicker">Let's talk</div>
+      <h2>Looking for an intern who <em>ships?</em></h2>
+      <p>I'm open to AI/ML internships, research collaborations and open-source work. The fastest way to reach me is email or LinkedIn.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:saidullah334400@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>saidullah334400@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/said-ullah-692564352" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/saidullah0" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Said Ullah</span>
+    <span class="mono">Hand-built: no templates, just HTML, CSS & JS</span>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- reveal on scroll + counters + bars ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+  e.target.querySelectorAll('.fill').forEach(f => f.style.width = f.dataset.w);
+  io.unobserve(e.target);
+}), {threshold: .15});
+document.querySelectorAll('.rv, .card').forEach(el => io.observe(el));
+
+function countUp(el){
+  const end = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1600;
+  const fmt = v => dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+  if (reduce) { el.textContent = fmt(end); return; }
+  (function tick(t){
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(end * e);
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+
+/* ---------- hero HUD ---------- */
+const labels = ['person · 0.98', 'said_ullah · 0.99', 'ai_student · 0.97', 'builder · 0.99'];
+let li = 0;
+setInterval(() => { li = (li + 1) % labels.length; document.getElementById('hudLabel').textContent = labels[li]; }, 6000);
+const clock = document.getElementById('clock'), fps = document.getElementById('fps');
+setInterval(() => {
+  clock.textContent = new Date().toTimeString().slice(0, 8);
+  fps.textContent = 29 + Math.round(Math.random() * 2);
+}, 1000);
+
+/* ---------- metric bars (README results, test split) ---------- */
+const results = [['waiter',.985],['table',.981],['people',.967],['QR code',.916],['bowl of food',.839],['plate of food',.805]];
+document.getElementById('bars').innerHTML = results.map(([n,v]) =>
+  `<div class="bar"><span class="lab">${n}</span><div class="track"><div class="fill" data-w="${v*100}%"></div></div><span class="val">${v.toFixed(3)}</span></div>`).join('');
+
+/* ---------- rule explorer (mirrors core.TableState) ---------- */
+const st = {p:false, d:false, e:false};
+const states = {
+  free:  ['Free','s-free'], occ:['Occupied','s-occ'], eat:['Eating','s-eat'], clean:['Needs cleaning','s-clean']
+};
+function decide(){
+  if (st.p && st.d) return ['eat','People with dishes: they are eating.'];
+  if (st.p) return ['occ','People but no dishes yet: seated and waiting.'];
+  if (st.d && st.e) return ['clean','Dishes left behind after guests ate: send a waiter.'];
+  if (st.d) return ['free','Dishes but nobody ate here: the table is just set, so it counts as free.'];
+  return ['free','Nobody there and nothing on the table.'];
+}
+document.querySelectorAll('.tg').forEach(b => b.addEventListener('click', () => {
+  st[b.dataset.k] = !st[b.dataset.k];
+  b.setAttribute('aria-pressed', st[b.dataset.k]);
+  const [k, txt] = decide();
+  const chip = document.getElementById('vChip');
+  chip.className = 'chip ' + states[k][1]; chip.textContent = states[k][0];
+  document.getElementById('vText').textContent = txt;
+}));
+
+/* ---------- Table Watch floor simulation ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const COL = {free:'#3ddc97', occ:'#5aa9ff', eat:'#ffb547', clean:'#ff5d6c'};
+const TBL = [{x:135,y:105,name:'Table 1'},{x:385,y:105,name:'Table 2'},{x:135,y:255,name:'Table 3'},{x:385,y:255,name:'Table 4'}];
+const SEATS = [[-30,-50],[30,-50],[-30,50],[30,50]];
+const DISHES = [[-28,-12],[26,-10],[-22,12],[28,12]];
+// phase script (seconds): free -> occupied -> eating -> needs cleaning -> (waiter clears) -> free
+const SCRIPT = [['free',4],['occ',4],['eat',8],['clean',4]];
+const CYCLE = SCRIPT.reduce((a,[,d]) => a + d, 0);
+const OFFS = [0, 6, 11, 16];
+const GUESTS = [3, 2, 4, 2];
+const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent && parent.appendChild(n); return n; };
+const gT = document.getElementById('tables');
+const tix = document.getElementById('tickets');
+const T = TBL.map((t, i) => {
+  const g = el('g', {}, gT);
+  const zf = el('rect', {x:t.x-92,y:t.y-72,width:184,height:144,rx:10,class:'zone-fill',fill:'rgba(61,220,151,.04)'}, g);
+  const z = el('rect', {x:t.x-92,y:t.y-72,width:184,height:144,rx:10,class:'zone',stroke:COL.free}, g);
+  const zl = el('text', {x:t.x-86,y:t.y-60,'font-family':'JetBrains Mono, monospace','font-size':9,fill:COL.free}, g); zl.textContent = 'T' + (i+1) + ' · FREE';
+  SEATS.forEach(([dx,dy]) => el('rect', {x:t.x+dx-11,y:t.y+dy-9,width:22,height:18,rx:5,fill:'#1b212b'}, g));
+  el('rect', {x:t.x-52,y:t.y-30,width:104,height:60,rx:9,fill:'#232a35',stroke:'rgba(255,255,255,.08)'}, g);
+  const people = SEATS.map(([dx,dy], k) => {
+    const pg = el('g', {class:'person',opacity:0}, g);
+    el('ellipse', {cx:t.x+dx,cy:t.y+dy+(dy<0?-3:3),rx:13,ry:8,fill:'#3a4454'}, pg);
+    el('circle', {cx:t.x+dx,cy:t.y+dy+(dy<0?-3:3),r:7,fill:'#c7a58a'}, pg);
+    const db = el('g', {class:'det'}, pg);
+    el('rect', {x:t.x+dx-16,y:t.y+dy-14,width:32,height:28,fill:'none',stroke:COL.occ,'stroke-width':1.1}, db);
+    if (k % 2 === 0) {
+      const tx = el('text', {x:t.x+dx-16,y:t.y+dy+(dy<0?-17:24),fill:COL.occ}, db);
+      tx.textContent = 'person ' + (0.9 + ((i*4+k)*7 % 9)/100).toFixed(2);
+    }
+    return pg;
+  });
+  const dishes = DISHES.map(([dx,dy]) => {
+    const dg = el('g', {class:'dish',opacity:0}, g);
+    el('circle', {cx:t.x+dx,cy:t.y+dy,r:9,fill:'#e9e4da'}, dg);
+    el('circle', {cx:t.x+dx,cy:t.y+dy,r:5,fill:'#d08b4a'}, dg);
+    el('rect', {x:t.x+dx-12,y:t.y+dy-12,width:24,height:24,fill:'none',stroke:COL.eat,'stroke-width':1,'stroke-dasharray':'3 2'}, dg);
+    return dg;
+  });
+  const row = document.createElement('div'); row.className = 'ticket';
+  row.innerHTML = `<div><b>${t.name}</b><small>0s in state</small></div><span class="chip s-free">Free</span>`;
+  tix.appendChild(row);
+  return {g, z, zf, zl, people, dishes, row, chip: row.querySelector('.chip'), since: row.querySelector('small'), state:'free', t0:0};
+});
+const waiter = {g:document.getElementById('waiterG'), h:document.getElementById('waiterHead'), b:document.getElementById('waiterBox'), tx:document.getElementById('waiterTxt')};
+const CODE = {free:'FREE', occ:'OCCUPIED', eat:'EATING', clean:'NEEDS CLEANING'};
+const FILL = {free:'rgba(61,220,151,.04)', occ:'rgba(90,169,255,.06)', eat:'rgba(255,181,71,.07)', clean:'rgba(255,93,108,.09)'};
+let turns = 0, sec = 0, simStart = 12*3600 + 30*60;
+
+function phaseAt(s){ let a = 0; for (const [p,d] of SCRIPT){ if (s < a + d) return [p, s - a, d]; a += d; } return ['free',0,0]; }
+function step(){
+  let waiterAt = null, busy = 0;
+  T.forEach((tb, i) => {
+    const s = ((sec + CYCLE - OFFS[i]) % CYCLE + CYCLE) % CYCLE;
+    const [p, inP, dur] = phaseAt(s);
+    const n = GUESTS[(i + Math.floor((sec + OFFS[i]) / CYCLE)) % GUESTS.length];
+    tb.people.forEach((pg, k) => pg.setAttribute('opacity', (p === 'occ' || p === 'eat') && k < n ? 1 : 0));
+    tb.dishes.forEach((dg, k) => dg.setAttribute('opacity', (p === 'eat' || p === 'clean') && k < n ? 1 : 0));
+    if (p === 'clean' && inP >= dur - 2) waiterAt = TBL[i];
+    if (p !== tb.state){
+      if (tb.state === 'clean' && p === 'free') turns++;
+      tb.state = p; tb.t0 = sec;
+      tb.z.setAttribute('stroke', COL[p]); tb.zf.setAttribute('fill', FILL[p]);
+      tb.zl.setAttribute('fill', COL[p]); tb.zl.textContent = 'T' + (i+1) + ' · ' + CODE[p];
+      tb.chip.className = 'chip ' + states[p][1]; tb.chip.textContent = states[p][0];
+      tb.row.style.borderColor = COL[p] + '55';
+    }
+    if (p !== 'free') busy++;
+    tb.since.textContent = (sec - tb.t0) + 's in state';
+  });
+  if (waiterAt){
+    const x = waiterAt.x + 74, y = waiterAt.y - 2;
+    waiter.h.setAttribute('cx', x); waiter.h.setAttribute('cy', y);
+    waiter.b.setAttribute('x', x - 16); waiter.b.setAttribute('y', y - 17);
+    waiter.tx.setAttribute('x', x - 16); waiter.tx.setAttribute('y', y - 21);
+    waiter.g.style.opacity = 1;
+  } else waiter.g.style.opacity = 0;
+  document.getElementById('kTurn').textContent = turns;
+  document.getElementById('kBusy').textContent = Math.round(busy / T.length * 100) + '%';
+  const c = simStart + sec, hh = String(Math.floor(c/3600)%24).padStart(2,'0'), mm = String(Math.floor(c/60)%60).padStart(2,'0'), ss = String(c%60).padStart(2,'0');
+  document.getElementById('simClock').textContent = `${hh}:${mm}:${ss} · ByteTrack · 4 zones`;
+  sec++;
+}
+step();
+if (!reduce) setInterval(step, 1000); else { sec = 9; step(); }
+
+/* ---------- small project visuals ---------- */
+(function nn(){
+  const s = document.getElementById('nn'), layers = [4,6,5,1], xs = [60,140,220,300];
+  const pts = layers.map((n,li) => Array.from({length:n}, (_,k) => [xs[li], 75 + (k - (n-1)/2) * 22]));
+  for (let l = 0; l < pts.length - 1; l++) pts[l].forEach(a => pts[l+1].forEach(b =>
+    el('line', {x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'rgba(255,181,71,.13)','stroke-width':1}, s)));
+  pts.flat().forEach(([x,y], k) => {
+    const c = el('circle', {cx:x,cy:y,r:6,fill:'#171c24',stroke:'#ffb547','stroke-width':1.4}, s);
+    if (!reduce) el('animate', {attributeName:'fill',values:'#171c24;#ffb547;#171c24',dur:'2.4s',begin:(x/300*1.2)+'s',repeatCount:'indefinite'}, c);
+  });
+})();
+(function spark(){
+  const p = document.getElementById('spark'); let data = Array.from({length:30}, () => 20 + Math.random()*18);
+  const draw = () => p.setAttribute('points', data.map((v,i) => `${30 + i*10.4},${124 - v}`).join(' '));
+  draw(); if (!reduce) setInterval(() => { data.shift(); data.push(14 + Math.random()*26); draw(); }, 900);
+})();
+(function scatter(){
+  const s = document.getElementById('scatter');
+  el('line', {x1:40,y1:120,x2:330,y2:30,stroke:'#5aa9ff','stroke-width':1.6,'stroke-dasharray':'5 4'}, s);
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 46; i++){ const x = 40 + rnd()*290, y = 120 - (x-40)*0.31 + (rnd()-.5)*44;
+    el('circle', {cx:x, cy:Math.max(16, Math.min(138, y)), r:3.2, fill: rnd() > .5 ? '#ffb547' : '#3ddc97', opacity:.85}, s); }
+})();
+</script>
+</body>
+</html>
